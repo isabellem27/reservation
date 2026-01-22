@@ -20,7 +20,7 @@ class SecurityAccessTest extends WebTestCase
         $client->request('GET', '/trajet/new');
 
         $this->assertResponseRedirects('/login');
-        //test dev
+
     }
         
     // public function testAccessNewTrajet(): void
