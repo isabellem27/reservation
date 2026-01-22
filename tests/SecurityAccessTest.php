@@ -6,12 +6,27 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 class SecurityAccessTest extends WebTestCase
 {
-    public function testSomething(): void
+    public function testAccessNewReservation(): void
     {
         $client = static::createClient();
-        $crawler = $client->request('GET', '/');
+        $client->request('GET', '/reservation/new');
 
-        $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('h1', 'Hello World');
+        $this->assertResponseRedirects('/login');
     }
+    
+    public function testAccessNewTrajet(): void
+    {
+        $client = static::createClient();
+        $client->request('GET', '/trajet/new');
+
+        $this->assertResponseRedirects('/login');
+    }
+        
+    // public function testAccessNewTrajet(): void
+    // {
+    //     $client = static::createClient();
+    //     $client->request('GET', '/trajet/new');
+
+    //     $this->assertResponseRedirects('/login');
+    // }
 }

@@ -23,7 +23,7 @@ security:
                 login_path: app_login
                 check_path: app_login
                 enable_csrf: true
-                default_target_path: aap_reservation_index
+                default_target_path: app_reservation_index
             logout:
                 path: app_logout
                 # where to redirect after logout
@@ -39,7 +39,7 @@ security:
     access_control:
         # - { path: ^/admin, roles: ROLE_ADMIN }
         - { path: ^/profile, roles: ROLE_USER }
-        - { path: ^/resevation/new, roles: ROLE_USER }
+        - { path: ^/reservation/new, roles: ROLE_USER }
         - { path: ^/reservation/\d+$, roles: ROLE_USER, methods: [POST, DELETE] } 
         - { path: ^/trajet/new, roles: ROLE_ADMIN }
         - { path: ^/trajet/\d+$, roles: ROLE_ADMIN, methods: [POST, DELETE] } 
